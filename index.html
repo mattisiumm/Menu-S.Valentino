@@ -4,53 +4,146 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Menù di San Valentino</title>
+
 <style>
-body {
-    margin: 0;
-    font-family: 'Georgia', serif;
-    background: linear-gradient(to bottom, #b11226, #ffb6c1);
-    color: white;
-    text-align: center;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap');
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    radial-gradient(circle at top, #ff6b81, #7a1020 70%);
+    font-family:'Playfair Display', serif;
+    overflow:hidden;
 }
 
-.container {
-    max-width: 500px;
-    margin: auto;
-    background: rgba(255,255,255,0.1);
-    padding: 25px;
-    border-radius: 15px;
-    margin-top: 40px;
+/* Animated background */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    url("https://www.transparenttextures.com/patterns/black-linen.png");
+    opacity:0.15;
+    animation:bgMove 40s linear infinite;
 }
 
-h1 {
-    font-size: 32px;
-    margin-bottom: 5px;
+@keyframes bgMove{
+    from{background-position:0 0;}
+    to{background-position:1000px 1000px;}
 }
 
-h2 {
-    font-size: 20px;
-    margin-bottom: 20px;
-    font-weight: normal;
+/* Card */
+.card{
+    position:relative;
+    max-width:420px;
+    width:90%;
+    padding:35px 25px;
+    background:linear-gradient(145deg,#ffffff22,#ffffff05);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    box-shadow:
+    0 30px 60px #00000055,
+    inset 0 0 20px #ffffff22;
+
+    transform-style:preserve-3d;
+    animation:enter 1.5s ease;
 }
 
-.section {
-    margin: 25px 0;
+/* Entrance */
+@keyframes enter{
+    from{
+        opacity:0;
+        transform:translateY(80px) rotateX(15deg);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) rotateX(0);
+    }
 }
 
-.section h3 {
-    border-bottom: 1px solid white;
-    padding-bottom: 5px;
+/* Shine */
+.card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(120deg,
+    transparent 30%,
+    #ffffff44 50%,
+    transparent 70%);
+    border-radius:25px;
+    animation:shine 6s infinite;
 }
 
-.heart {
-    font-size: 28px;
-    margin: 10px 0;
+@keyframes shine{
+    0%{transform:translateX(-100%);}
+    100%{transform:translateX(100%);}
 }
+
+/* Text */
+
+h1{
+    margin:0;
+    font-size:34px;
+    letter-spacing:2px;
+}
+
+h2{
+    margin:10px 0 25px;
+    font-weight:400;
+    font-size:18px;
+}
+
+.section{
+    margin:22px 0;
+}
+
+.section h3{
+    margin-bottom:8px;
+    font-size:20px;
+    border-bottom:1px solid #ffffff66;
+    display:inline-block;
+    padding-bottom:3px;
+}
+
+p{
+    margin:4px 0;
+    font-size:15px;
+}
+
+.heart{
+    font-size:28px;
+    margin:10px 0;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+}
+
+.footer{
+    margin-top:25px;
+    font-style:italic;
+    opacity:0.9;
+}
+
+/* 3D tilt */
+.card:hover{
+    transform:rotateX(5deg) rotateY(-5deg);
+}
+
 </style>
 </head>
+
 <body>
 
-<div class="container">
+<div class="card">
 
 <div class="heart">❤️🍷❤️</div>
 
@@ -83,7 +176,9 @@ h2 {
 
 <div class="heart">💖✨💖</div>
 
-<p style="margin-top:20px;">Con amore, Chef Mattia</p>
+<div class="footer">
+Con amore, Chef Mattia
+</div>
 
 </div>
 
